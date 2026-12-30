@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+
+\title{Instrumental variables: a reproducible example}
+\author{Milton Rubin Sánchez}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Model}
+The structural equation is
+\begin{equation}
+  \log w_i = \beta_0 + \beta_1 s_i + u_i, \qquad \mathrm{Cov}(s_i, u_i) \neq 0,
+\end{equation}
+where unobserved ability enters $u_i$. Distance to school, $z_i$, shifts schooling and is excluded
+from the wage equation, so that
+\begin{equation}
+  \beta_1 = \frac{\mathrm{Cov}(z_i, \log w_i)}{\mathrm{Cov}(z_i, s_i)}.
+\end{equation}
+
+\section{Results}
+The data are simulated with a true $\beta_1 = 0.08$; Table~\ref{tab:schooling} is generated from R.
+
+\input{table.tex}
+
+\end{document}
