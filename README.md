@@ -24,7 +24,8 @@
 | 09 | [Time series](lessons/09_time_series.R) | Decomposition, unit roots, seasonal ARIMA |
 
 Then: [exercises with solutions](exercises/README.md) · [LaTeX report](latex/report.pdf) ·
-[Git guide](docs/git_and_github.md)
+[Git guide](docs/git_and_github.md). The additional `monte_carlo.R` module demonstrates omitted-variable
+bias across repeated samples.
 
 ## Own estimators
 
@@ -38,6 +39,21 @@ d <- sim_schooling()
 ols_fit(log_wage ~ schooling, d)$table                  # biased upwards
 tsls_fit(log_wage ~ schooling, ~ distance, d)$table     # close to the true 0.08
 ```
+
+## Monte Carlo: omitted-variable bias
+
+`simulate_ovb()` generates data where an omitted variable is correlated with the included regressor.
+It returns naive and controlled OLS estimates across replications; `ovb_summary()` reports bias,
+standard deviation and RMSE. Under the documented data-generating process, the naive slope has
+probability limit `beta + gamma * rho`.
+
+```r
+source("R/load_all.R")
+mc <- simulate_ovb(reps = 500, n = 500, beta = 1, gamma = 1.5, rho = 0.4)
+ovb_summary(mc)
+```
+
+This is a controlled simulation, not empirical evidence about a real dataset.
 
 ## Quick start
 
